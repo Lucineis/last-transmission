@@ -59,12 +59,11 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
  <blockquote>\u201c${m.quote}\u201d</blockquote>
  <h3>What the message says to him</h3><video autoplay muted loop playsinline poster="img/banners/${m.id}.jpg" src="img/banners/${m.id}.mp4" aria-label="${m.name}. ${m.msg}"></video>
- <h3>Who you are</h3><div class="girl"><p><b>${g[0]}, ${g[1].replace(/^The/,"the")}</b></p><p>${g[2]}. ${g[3]}.</p><p>Comes with ${g[4]}.</p></div>
+
  <h3>Who he comes with</h3><p>${m.pet}.</p>
  <h3>His story, in order</h3>${m.last?`<button class="show">Show me anyway</button><p>These hint at the ending, so they're hidden.</p>`:list(m)}
  <h3>The others</h3>${ties(m)}
  <button class="copy">Copy the link to this page</button></div></div></div>`;
- pic("girls/"+m.id,src=>{const b=$(".girl",dlg);if(b&&$("#pname").textContent===m.name){const im=new Image;im.src=src;im.alt=g[0];b.prepend(im)}});
  if(calm)$("video",dlg).removeAttribute("autoplay");
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.full+" | The Last Transmission"}
 dlg.addEventListener("click",e=>{if(e.target.closest(".close"))dlg.close();
