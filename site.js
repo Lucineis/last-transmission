@@ -3,22 +3,18 @@ const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 // extra pictures: drop img/scenes/<deck>.jpg or img/girls/<man>.jpg in and they show up by themselves
 const pic=(path,cb)=>{const e=["jpg","webp","png"];let i=0;const t=new Image;t.onload=()=>cb(t.src);t.onerror=()=>++i<e.length&&(t.src=`img/${path}.${e[i]}`);t.src=`img/${path}.${e[0]}`};
 
-// The window: stars on the left, nothing on the right, and the lamps along the border
-const cv=$("#sky"),cx=cv.getContext("2d");let lamps=[];
-function sky(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
- let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
- const edge=y=>w*(w<760?.6:.62)+(y/h-.5)*w*-.16;
- cx.fillStyle="#000";cx.fillRect(0,0,w,h);
- cx.save();cx.beginPath();cx.moveTo(0,0);cx.lineTo(edge(0),0);cx.lineTo(edge(h),h);cx.lineTo(0,h);cx.clip();
- const g=cx.createLinearGradient(0,0,w*.7,h);g.addColorStop(0,"#2a3390");g.addColorStop(.55,"#141a56");g.addColorStop(1,"#0a0e35");cx.fillStyle=g;cx.fillRect(0,0,w,h);
- for(let i=0;i<w*h/1500;i++){const x=r()*w,y=r()*h,b=r();cx.fillStyle=`rgba(255,${240+b*15},${225+b*30},${.25+b*.75})`;cx.beginPath();cx.arc(x,y,b>.96?1.8:.4+b*.7,0,7);cx.fill()}
- cx.restore();lamps=[];
- for(let i=0;i<17;i++){const u=Math.pow(i/16,2.1),y=h*(.10+u*.78);lamps.push([edge(y),y,1.2+u*8])}
- draw(-1)}
-function draw(out){for(const[i,[x,y,q]]of lamps.entries()){const on=i!==out;const g=cx.createRadialGradient(x,y,0,x,y,q*5);g.addColorStop(0,on?"rgba(255,205,105,.55)":"rgba(0,0,0,.75)");g.addColorStop(1,"rgba(0,0,0,0)");cx.fillStyle=g;cx.beginPath();cx.arc(x,y,q*5,0,7);cx.fill();cx.fillStyle=on?"#ffe9ae":"#2a1c0c";cx.beginPath();cx.arc(x,y,q,0,7);cx.fill()}}
-let lw=0;const fit=()=>{if(innerWidth!==lw){lw=innerWidth;sky()}};fit();addEventListener("resize",fit);
+// The window: the painting's got the stars, and these are the ones that twinkle
+const cv=$("#sky"),cx=cv.getContext("2d"),LAMPS=[[454,742],[533,700],[584,802],[1076,806],[826,570],[1240,85]];let seen=true,out=-1;
+const STARS=[];{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;while(STARS.length<46){const x=r()*930,y=r()*1000;if(y>560&&x>400||x>930-y*.12)continue;STARS.push([x,y,.8+r()*1.7,r()*6.3,.5+r()*1.4])}}
+function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d}
+function sky(t){const k=cv.width/1536;cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,1536,1024);
+ for(const[x,y,q,o,v]of STARS){const a=calm?.6:Math.pow(.5+.5*Math.sin(t*.001*v+o),3);cx.fillStyle=`rgba(255,244,222,${a})`;cx.beginPath();cx.arc(x,y,q,0,7);cx.fill();if(q>1.9){cx.fillRect(x-q*4,y-.5,q*8,1);cx.fillRect(x-.5,y-q*4,1,q*8)}}
+ if(out>=0){const[x,y]=LAMPS[out],g=cx.createRadialGradient(x,y,0,x,y,34);g.addColorStop(0,"rgba(5,4,14,.95)");g.addColorStop(.45,"rgba(5,4,14,.8)");g.addColorStop(1,"rgba(5,4,14,0)");cx.fillStyle=g;cx.beginPath();cx.arc(x,y,34,0,7);cx.fill()}
+ if(!calm&&seen)requestAnimationFrame(sky)}
+size();addEventListener("resize",()=>{size();calm&&sky(0)});
+new IntersectionObserver(e=>{const was=seen;seen=e[0].isIntersecting;if(seen&&!was&&!calm)requestAnimationFrame(sky)}).observe(cv);requestAnimationFrame(sky);
 // now and then, one lamp goes out
-if(!calm)setInterval(()=>{if(scrollY>innerHeight||document.hidden)return;const k=4+Math.floor(Math.random()*12);sky();draw(k);setTimeout(sky,900)},7000);
+if(!calm)setInterval(()=>{out=Math.floor(Math.random()*LAMPS.length);setTimeout(()=>out=-1,900)},7000);
 
 // The message
 const dial=$("#dial"),wv=$(".wave"),face=$(".face"),heard=$(".heard"),play=$("#play");
@@ -78,25 +74,22 @@ function mood(k){$$("button",mb).forEach(b=>b.setAttribute("aria-pressed",b.data
  $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>!m.last).map(m=>{const i=m.intros.find(x=>x[2]===k);return`<li><button data-man="${m.id}"><img src="img/men/${m.id}-face.webp" alt="" loading="lazy"><span><b>${m.name}: ${i[0]}</b><span>${i[1]}</span></span></button></li>`}).join("")}</ul>`}
 for(const k in MOODS){const b=document.createElement("button");b.dataset.k=k;b.textContent=MOODS[k][0];b.onclick=()=>mood(k);mb.append(b)}mood("f");
 
-// The lift
-const tw=$(".tower"),car=$(".car");
-for(const d of DECKS){const el=document.createElement("div");el.className="deck";el.dataset.d=d.id;el.style.setProperty("--w",d.w+"%");
- el.innerHTML=`<button aria-expanded="false"><b>${d.no&&!d.name?"Deck Forty":d.name}</b></button><div class="in" hidden><p>${d.text}</p>${d.who.length?`<div class="names">${d.who.map(w=>`<button data-man="${w}">${by(w).name}</button>`).join("")}</div>`:""}</div>`;
- $("button",el).onclick=()=>ride(el,d);tw.append(el)}
-const park=()=>{const b=$("[aria-expanded=true]",tw);if(!b)return;const el=b.parentElement;car.style.top=el.offsetTop+18+"px";car.style.left=el.offsetLeft+16+"px"};
-function ride(el,d){const was=$("button",el).getAttribute("aria-expanded")==="true";if(was)return;
- $$(".deck",tw).forEach(o=>{const on=o===el;$("button",o).setAttribute("aria-expanded",on);$(".in",o).hidden=!on});park();
- if(!$(".in img",el))pic("scenes/"+d.id,src=>{if($(".in img",el))return;const im=new Image;im.src=src;im.alt=d.name;$(".in",el).prepend(im);park()})}
-new ResizeObserver(park).observe(tw);tw.addEventListener("transitionend",e=>e.propertyName==="width"&&park());
-ride($$(".deck",tw)[2],DECKS[2]);
+// The lift. Each deck is a strip of the painting: how far down it starts and stops, out of 1536
+const tw=$(".tower"),car=$(".car"),AT={pent:[40,224],ward:[224,384],window:[384,514],ball:[514,702],infirm:[702,839],dock:[839,1008],thirty:[1008,1161],cab:[1161,1350],forty:[1398,1532]};
+const label=d=>d.name||"Deck Forty";
+for(const d of DECKS){const b=document.createElement("button"),[y,z]=AT[d.id];b.className="deck";b.dataset.d=d.id;b.style.top=y/15.36+"%";b.style.height=(z-y)/15.36+"%";b.setAttribute("aria-label",label(d));b.innerHTML=`<span>${label(d)}</span>`;b.onclick=()=>ride(d);tw.append(b)}
+function ride(d){const box=$(".deckinfo"),[y,z]=AT[d.id];$$(".deck",tw).forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===d.id));car.style.top=(y+z)/30.72+"%";
+ box.dataset.d=d.id;box.innerHTML=`<h3>${label(d)}</h3><p>${d.text}</p>${d.who.length?`<div class="names">${d.who.map(w=>`<button data-man="${w}">Meet ${by(w).name}</button>`).join("")}</div>`:""}`;
+ pic("scenes/"+d.id,src=>{if(box.dataset.d!==d.id||$("img",box))return;const im=new Image;im.src=src;im.alt=label(d);box.prepend(im)})}
+ride(DECKS[2]);
 
 // Who owes who
-const ring=$(".ring"),sv=$("svg",ring),P={},seen=new Set;
+const ring=$(".ring"),sv=$("svg",ring),P={},tied=new Set;
 MEN.forEach((m,i)=>{const a=i/8*Math.PI*2-Math.PI/2;P[m.id]=[50+39*Math.cos(a),48+39*Math.sin(a)]});
-for(const m of MEN)for(const k in m.ties){const key=[m.id,k].sort().join();if(seen.has(key))continue;seen.add(key);sv.insertAdjacentHTML("beforeend",`<line data-k="${key}" x1="${P[m.id][0]}" y1="${P[m.id][1]}" x2="${P[k][0]}" y2="${P[k][1]}"/>`)}
+for(const m of MEN)for(const k in m.ties){const key=[m.id,k].sort().join();if(tied.has(key))continue;tied.add(key);sv.insertAdjacentHTML("beforeend",`<line data-k="${key}" x1="${P[m.id][0]}" y1="${P[m.id][1]}" x2="${P[k][0]}" y2="${P[k][1]}"/>`)}
 for(const m of MEN){const b=document.createElement("button");b.dataset.id=m.id;b.style.left=P[m.id][0]+"%";b.style.top=P[m.id][1]+"%";b.innerHTML=`<img src="img/men/${m.id}-face.webp" alt="" loading="lazy" width="400" height="400">${m.name}`;b.onclick=()=>web(m);ring.append(b)}
 function web(m){$$("line",sv).forEach(l=>l.classList.toggle("on",l.dataset.k.split(",").includes(m.id)));
- $$("button",ring).forEach(b=>{const on=b.dataset.id===m.id;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.classList.toggle("dim",!on&&!seen.has([m.id,b.dataset.id].sort().join()))});
+ $$("button",ring).forEach(b=>{const on=b.dataset.id===m.id;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.classList.toggle("dim",!on&&!tied.has([m.id,b.dataset.id].sort().join()))});
  $(".webtext").innerHTML=`<h3>${m.name}</h3>${ties(m)}`}
 web(by("dax"));
 
