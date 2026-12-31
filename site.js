@@ -73,13 +73,16 @@ function mood(k){$$("button",mb).forEach(b=>b.setAttribute("aria-pressed",b.data
  $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>!m.last).map(m=>{const i=m.intros.find(x=>x[2]===k);return`<li><button data-man="${m.id}"><img src="img/men/${m.id}-face.webp" alt="" loading="lazy"><span><b>${m.name}: ${i[0]}</b><span>${i[1]}</span></span></button></li>`}).join("")}</ul>`}
 for(const k in MOODS){const b=document.createElement("button");b.dataset.k=k;b.textContent=MOODS[k][0];b.onclick=()=>mood(k);mb.append(b)}mood("f");
 
+// On a phone the words sit under the painting, so after a tap bring them up into view
+const toView=box=>{if(innerWidth>859)return;const r=box.getBoundingClientRect(),d=Math.min(r.bottom-innerHeight+96,r.top-12);if(d>0)scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+
 // The lift. Each deck is a strip of the painting: how far down it starts and stops, out of 1536
 const tw=$(".tower"),car=$(".car"),AT={pent:[40,224],ward:[224,384],window:[384,514],ball:[514,702],infirm:[702,839],dock:[839,1008],thirty:[1008,1161],cab:[1161,1350],forty:[1398,1532]};
 const label=d=>d.name||"Deck Forty";
-for(const d of DECKS){const b=document.createElement("button"),[y,z]=AT[d.id];b.className="deck";b.dataset.d=d.id;b.style.top=y/15.36+"%";b.style.height=(z-y)/15.36+"%";b.setAttribute("aria-label",label(d));b.innerHTML=`<span>${label(d)}</span>`;b.onclick=()=>ride(d);tw.append(b)}
+for(const d of DECKS){const b=document.createElement("button"),[y,z]=AT[d.id];b.className="deck";b.dataset.d=d.id;b.style.top=y/15.36+"%";b.style.height=(z-y)/15.36+"%";b.setAttribute("aria-label",label(d));b.innerHTML=`<span>${label(d)}</span>`;b.onclick=()=>{$(".deckinfo").dataset.tap=1;ride(d);toView($(".deckinfo"))};tw.append(b)}
 function ride(d){const box=$(".deckinfo"),[y,z]=AT[d.id];$$(".deck",tw).forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===d.id));car.style.top=(y+z)/30.72+"%";
  box.dataset.d=d.id;box.innerHTML=`<h3>${label(d)}</h3><p>${d.text}</p>${d.who.length?`<div class="names">${d.who.map(w=>`<button data-man="${w}">Meet ${by(w).name}</button>`).join("")}</div>`:""}`;
- pic("scenes/"+d.id,src=>{if(box.dataset.d!==d.id||$("img",box))return;const im=new Image;im.src=src;im.alt=label(d);box.prepend(im)})}
+ pic("scenes/"+d.id,src=>{if(box.dataset.d!==d.id||$("img",box))return;const im=new Image;im.src=src;im.alt=label(d);box.prepend(im);if(box.dataset.tap)toView(box)})}
 ride(DECKS[2]);
 
 // Who owes who

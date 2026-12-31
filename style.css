@@ -158,7 +158,7 @@ h1{background:linear-gradient(#fff0c6,var(--lamp) 85%);-webkit-background-clip:t
 .deckinfo{background:#0a1236;border:2px solid var(--brass);padding:1.1rem 1.2rem 1rem;max-width:36rem;width:100%;margin:auto}
 .deckinfo h3{font-size:1.55rem;color:var(--lamp);margin-bottom:.45rem}.deckinfo img{width:100%;display:block;margin-bottom:.8rem}
 .deckinfo[data-d=forty]{background:#000;border-color:#3a2a1a}.deckinfo[data-d=forty] h3{color:#a9845a}
-@media(max-width:859px){.deckinfo{position:sticky;bottom:.6rem;z-index:3;font-size:1.05rem;line-height:1.42}}
+@media(max-width:859px){.deckinfo{font-size:1.05rem;line-height:1.42}}
 @media(min-width:860px){.shaft{grid-template-columns:minmax(0,34rem) 1fr;gap:3.4rem;align-items:center}.deckinfo{padding:1.8rem 1.9rem 1.6rem}.deckinfo h3{font-size:2.1rem}}
 
 /* the painted bottle, straight off the bar */
