@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#10164a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2310164a'/><path d='M17 0h15v32H17z' fill='%23000'/><circle cx='17' cy='16' r='6' fill='%23ffd46b'/></svg>">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="hero" id="top">
@@ -26,22 +26,23 @@
 <section class="tape" id="tape"><div class="wrap">
 <h2>Forty-one seconds</h2>
 <p class="lede">It came in at midnight, on eight radios that weren't switched on. It's a woman's voice, very tired and very calm. It's dated the last night of this year. It's yours.</p>
-<div class="radio">
+<div class="radio"><svg class="rays" viewBox="0 0 400 200" aria-hidden="true"><path d="M200 200L522 127"/><path d="M200 200L497 57"/><path d="M200 200L458 -6"/><path d="M200 200L406 -58"/><path d="M200 200L343 -97"/><path d="M200 200L273 -122"/><path d="M200 200L200 -130"/><path d="M200 200L127 -122"/><path d="M200 200L57 -97"/><path d="M200 200L-6 -58"/><path d="M200 200L-58 -6"/><path d="M200 200L-97 57"/><path d="M200 200L-122 127"/></svg>
 <div class="screen"><div class="face"></div><div class="heard" aria-live="polite"></div></div>
-<svg class="wave" viewBox="0 0 820 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="grille" aria-hidden="true"></div><svg class="wave" viewBox="0 0 820 90" preserveAspectRatio="none" aria-hidden="true"></svg>
 <input id="dial" type="range" min="0" max="41" step="0.1" value="0" aria-label="Move through the message">
 <div class="ctl"><button id="play">Play</button><output id="clock">0:00</output><button id="snd" aria-pressed="true">Sound on</button></div>
 </div></div></section>
-<section class="rules"><div class="wrap">
+<section class="rules" id="rules"><div class="wrap">
 <h2>Before you check in</h2>
 <p class="lede">Perdita Station's the last port on the map. It's all black marble, brass and orchids, and it's got the best view in the universe of the thing that's eating the stars. They call that the Quiet.</p>
 <dl>
-<div><dt>Three slow knocks</dt><dd>Don't answer. It doesn't matter who it sounds like. It can't open a door. It has to be let in.</dd></div>
-<div><dt>Sit on the left</dt><dd>That's the side of the window that's still got stars. The regulars will save you a seat.</dd></div>
-<div><dt>Stand up at midnight</dt><dd>The music stops, and they play the last words of ships that never came home. They've never had to repeat one.</dd></div>
-<div><dt>They won't tell you</dt><dd>All eight men have heard the message. They'll be strange about it, and they'll check that you've got a coat.</dd></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 60V10h28v50M12 60h40M40 36h.1"/><path d="M54 22l5-3M55 30h6M54 38l5 3"/></svg><dt>Three slow knocks</dt><dd>Don't answer. It doesn't matter who it sounds like. It can't open a door. It has to be let in.</dd></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 34V18a14 14 0 0128 0v16M12 34h40v12H12zM18 46v12M46 46v12"/><path d="M32 12l2 5 5 .5-4 3.500 1.500 5-4.500-3-4.500 3 1.500-5-4-3.500 5-.5z"/></svg><dt>Sit on the left</dt><dd>That's the side of the window that's still got stars. The regulars will save you a seat.</dd></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22"/><path d="M32 34V17M32 34l0-11M32 12v-6M24 4h16M12 34h3M49 34h3M32 51v3"/></svg><dt>Stand up at midnight</dt><dd>The music stops, and they play the last words of ships that never came home. They've never had to repeat one.</dd></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 8l8 8 8-8 12 8 6 20-9 3-3-9v28H18V30l-3 9-9-3 6-20zM32 16v42M37 34h.1M37 44h.1"/></svg><dt>They won't tell you</dt><dd>All eight men have heard the message. They'll be strange about it, and they'll check that you've got a coat.</dd></div>
 </dl></div></section>
 <section class="men" id="men"><div class="wrap"><h2>The men who heard it</h2><p class="lede">Each one's his own story, and you're somebody new in every one. Tap a man to meet him.</p><div class="ports"></div></div></section>
+<section class="board" id="board"><div class="wrap"><h2>Departures</h2><p class="lede">Nobody's leaving. The board got bored, and now it quotes the men.</p><div class="flapbox"><div class="flaps" aria-hidden="true"></div></div><div class="who"></div></div></section>
 <section class="start" id="start"><div class="wrap"><h2>Where to start</h2><p class="lede">Any order you like, with one rule: save Callum for last. He knows how it ends.</p><div class="mood" role="group" aria-label="Pick a mood"></div><div class="picks" aria-live="polite"></div></div></section>
 <section class="station" id="station"><div class="wrap"><h2>Going down?</h2><p class="lede">There are thirty-nine decks. Tap one and the lift will take you.</p><div class="shaft"><div class="tower" role="group" aria-label="Perdita Station, deck by deck"><img src="img/map.jpg" width="1024" height="1536" alt="" loading="lazy"><i class="car" aria-hidden="true"></i></div><div class="deckinfo" aria-live="polite"></div></div></div></section>
 <section class="web" id="web"><div class="wrap"><h2>Who owes who a drink</h2><p class="lede">They all turn up in each other's stories. Tap a man to see how he gets on with the rest.</p><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"></svg></div><div class="webtext" aria-live="polite"></div></div></section>
@@ -49,7 +50,7 @@
 </main>
 <footer><div class="wrap"><p>The Last Transmission is a series of roleplay stories by Luci. It's all made up, and everybody in it is an adult.</p><a class="tobar" href="/"><img src="/img/bottles/last-transmission.webp" alt="" loading="lazy"><span><b>Back to the bar</b>It's got a light on for you.</span></a><p><a href="#top">Back to the window</a></p></div></footer>
 <dialog id="prof" aria-labelledby="pname"></dialog>
-<script src="links.js"></script><script src="data.js?v=3"></script><script src="site.js?v=3"></script>
+<script src="links.js"></script><script src="data.js?v=3"></script><script src="site.js?v=4"></script><script src="quiet.js?v=1" defer></script>
 <script src="/alive/alive.js?v=1" data-scene="last-transmission" defer></script>
 <script src="/alive/charm.js?v=1" data-scene="last-transmission" defer></script>
 </body></html>

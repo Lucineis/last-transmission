@@ -42,18 +42,17 @@ $("#snd").onclick=e=>{snd=!snd;e.target.setAttribute("aria-pressed",snd);e.targe
 tune(0);
 
 // The men
-$(".ports").innerHTML=MEN.map(m=>`<a class="port" href="#${m.id}" style="--acc:${m.acc}"><i><img src="img/men/${m.id}-face.webp" alt="" loading="lazy" width="400" height="400"></i><b>${m.name}</b>${m.title}</a>`).join("");
+$(".ports").innerHTML=MEN.map(m=>`<a class="port" href="#${m.id}" style="--acc:${m.acc}"><i><img src="img/men/${m.id}.webp" alt="" loading="lazy" width="800" height="1200"></i><b>${m.name}</b><u>${m.title}</u><q>${m.quote}</q></a>`).join("");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-man]");if(b){if(run)stop();location.hash=b.dataset.man}});
 const ties=m=>`<ul class="ties">${Object.entries(m.ties).map(([k,v])=>`<li><button data-man="${k}">${by(k).name}</button><br>${v}</li>`).join("")}</ul>`;
 const list=m=>`<ol>${m.intros.map(i=>`<li><b>${i[0]}</b><br>${i[1]}</li>`).join("")}</ol>`;
 const dlg=$("#prof");let home=0;
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
- const link=(window.BOT_LINKS||{})[m.id],g=m.girl;dlg.style.setProperty("--acc",m.acc);
+ const link=(window.BOT_LINKS||{})[m.id],g=m.girl;dlg.style.setProperty("--acc",m.acc);dlg.style.setProperty("--me",`url(img/men/${m.id}.webp)`);
  dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="big"><img src="img/men/${m.id}.webp" alt="${m.full}" width="800" height="1200"></div><div class="right"><div class="nm"><h2 id="pname" tabindex="-1" autofocus>${m.name}</h2></div><div class="info">
- <p>${m.title}. ${m.meta}.</p><p class="hook">${m.hook}</p><p>${m.about}</p>
+ <p>${m.title}. ${m.meta}.</p><blockquote>\u201c${m.quote}\u201d</blockquote><p class="hook">${m.hook}</p><p>${m.about}</p>
  ${m.last?'<p class="warn">Play him last. He gives away the ending of all the others.</p>':""}
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
- <blockquote>\u201c${m.quote}\u201d</blockquote>
  <h3>What the message says to him</h3><video autoplay muted loop playsinline poster="img/banners/${m.id}.jpg" src="img/banners/${m.id}.mp4" aria-label="${m.name}. ${m.msg}"></video>
 
  <h3>Who he comes with</h3><p>${m.pet}.</p>
@@ -99,3 +98,14 @@ for(const s of SECRETS){const b=document.createElement("button");b.className="do
  b.onclick=()=>{if(n>2)return;n++;noise();thud(.6);b.classList.remove("k1","k2");void b.offsetWidth;b.classList.add(n%2?"k1":"k2");
   if(n<3)$(".n",b).textContent=say[n];else setTimeout(()=>{b.classList.add("open");b.innerHTML=`<h3>${s.q}</h3><p aria-live="polite">${s.a}</p><span></span>`},260)};
  $(".doors").append(b)}
+
+// The departures board: nobody's leaving, so it quotes the men instead
+{const box=$(".flaps"),who=$(".who");let cols=0,rows=7,cells=[],i=MEN.length*3,busy=0,seenB=false,timer;const AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const wrap=q=>{const o=[];let l="";for(const w of q.toUpperCase().split(" ")){if((l+" "+w).trim().length>cols){o.push(l);l=w}else l=(l+" "+w).trim()}o.push(l);return o};
+function lay(){const n=box.clientWidth<520?16:24;if(n===cols)return;cols=n;rows=Math.max(...MEN.map(m=>wrap(m.quote).length));box.style.setProperty("--n",cols);box.innerHTML="<i></i>".repeat(cols*rows);cells=[...box.children];put(MEN[i%MEN.length],true)}
+function put(m,now){const L=wrap(m.quote),top=Math.floor((rows-L.length)/2),my=++busy;who.innerHTML=`<p class="sr">${m.name} says: ${m.quote}</p><p><b>${m.name}</b>, ${m.title.toLowerCase()}</p><button class="go" data-man="${m.id}">Meet ${m.name}</button><button class="nx">Next</button>`;
+ cells.forEach((c,k)=>{const ro=Math.floor(k/cols)-top,l=L[ro]||"",pad=Math.floor((cols-l.length)/2),ch=l[k%cols-pad]||"";if(now||calm){c.textContent=ch;return}if(c.textContent===ch)return;
+  let n=3+Math.random()*7|0;const go=()=>{if(my!==busy)return;c.classList.remove("f");void c.offsetWidth;c.classList.add("f");c.textContent=n?AB[Math.random()*36|0]:ch;n--&&setTimeout(go,62)};setTimeout(go,(k%cols)*24+ro*30)})}
+const step=()=>{i++;put(MEN[i%MEN.length]);clearInterval(timer);if(seenB&&!calm)timer=setInterval(step,8000)};
+who.addEventListener("click",e=>{e.target.closest(".nx")&&step()});lay();addEventListener("resize",lay);
+new IntersectionObserver(([e])=>{seenB=e.isIntersecting;clearInterval(timer);if(seenB&&!calm)timer=setInterval(step,8000)},{threshold:.4}).observe(box)}
