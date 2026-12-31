@@ -97,9 +97,9 @@ web(by("dax"));
 
 // Knock three times
 for(const s of SECRETS){const b=document.createElement("button");b.className="door";let n=0;const say=["Knock three times","Knock twice more","Once more"];
- b.innerHTML=`<h3>${s.q}</h3><p>${s.w}</p><p class="n" aria-live="polite">${say[0]}</p>`;
+ b.innerHTML=`<span class="shut"><b>${s.q}</b><span>${s.w}</span><span class="n" aria-live="polite">${say[0]}</span></span><span class="in"><b>${s.q}</b><span>${s.a}</span></span>`;
  b.onclick=()=>{if(n>2)return;n++;noise();thud(.6);b.classList.remove("k1","k2");void b.offsetWidth;b.classList.add(n%2?"k1":"k2");
-  if(n<3)$(".n",b).textContent=say[n];else setTimeout(()=>{b.classList.add("open");b.innerHTML=`<h3>${s.q}</h3><p aria-live="polite">${s.a}</p><span></span>`},260)};
+  if(n<3)$(".n",b).textContent=say[n];else setTimeout(()=>{b.classList.add("open")},260)};
  $(".doors").append(b)}
 
 // The departures board: nobody's leaving, so it quotes the men instead
