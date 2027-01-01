@@ -240,3 +240,6 @@ section h2,.port b,.door.open *,.flaps{text-shadow:none}
 /* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
 html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 .door,.door.open{align-items:stretch;align-content:stretch;justify-content:stretch;gap:0}
+
+/* the painted portholes */
+.rules dl img{display:block;width:min(13rem,72%);height:auto;margin:.2rem auto 1rem;border-radius:50%;filter:drop-shadow(0 8px 16px #000b)}
